@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3EEE5">
+<title>润东烧卤 · 会员卡</title>
+<meta name="description" content="润东烧卤会员卡，扫码点一下即可领取。不收集个人信息，手机号选填。">
+<meta property="og:title" content="润东烧卤 · 会员卡">
+<meta property="og:description" content="扫码点一下，即可领取润东烧卤会员卡。手机号选填，不填也能入会。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://foodintelai.com/member/index.html">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--paper:#F3EEE5;--ink:#302F29;--green:#303B35;--gold:#C7AD83;--gold-light:#EAD9BC;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{min-height:100dvh;background:var(--paper);color:var(--ink);font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+.page{display:none;width:100%;min-height:100dvh;align-items:center;justify-content:center}
+.page.active{display:flex}
+.entry{padding:30px 24px;background:radial-gradient(ellipse at center,#FFFCF5,#F0E9DE)}
+.entry-content{width:100%;max-width:380px;text-align:center}
+.seal{width:66px;height:66px;margin:0 auto 24px;border:1.5px solid #795039;border-radius:45%;color:#795039;font-size:38px;font-weight:600;display:grid;place-items:center}
+.brand-name{font-size:38px;font-weight:600;letter-spacing:9px;padding-left:9px;color:#302F29}
+.divider{display:flex;align-items:center;gap:12px;margin:32px auto;width:78%}
+.divider span{flex:1;height:1px;background:#BDA987}
+.divider i{width:9px;height:9px;border:1px solid #BDA987;transform:rotate(45deg)}
+.entry-title{font-size:29px;font-weight:500;letter-spacing:11px;padding-left:11px;margin-bottom:14px;color:#39372F}
+.entry-sub{font-size:14px;letter-spacing:1.5px;color:#8C7B63;margin-bottom:26px;line-height:1.9}
+.phone-box{margin-bottom:22px;text-align:left}
+.phone-label{display:block;font-size:14px;letter-spacing:3px;color:#795039;margin-bottom:8px;padding-left:6px}
+.phone-input{width:100%;height:54px;border:1px solid #C9AF83;border-radius:30px;background:#FFFCF5;padding:0 22px;font-family:inherit;font-size:17px;letter-spacing:2px;color:#302F29;outline:none;-webkit-appearance:none}
+.phone-input::placeholder{color:#A8977C;font-size:14px;letter-spacing:1px}
+.phone-input:focus{border-color:#795039}
+.phone-hint{margin-top:9px;padding-left:6px;font-size:12.5px;line-height:1.7;color:#8C7B63}
+.phone-hint.err{color:#A23B2A}
+.join-button{width:100%;height:62px;border:1px solid #C9AF83;border-radius:40px;background:linear-gradient(135deg,#35443C,#252F29);color:#F4E8D4;font-family:inherit;font-size:19px;letter-spacing:6px;cursor:pointer;box-shadow:0 10px 24px #29302725;-webkit-appearance:none}
+.privacy{margin-top:20px;font-size:12px;line-height:1.9;letter-spacing:.5px;color:#8C7B63;text-align:left;padding:0 4px}
+.privacy b{color:#795039;font-weight:600}
+.card-page{padding:14px;flex-direction:column;gap:14px;background:radial-gradient(ellipse at center,#FFFCF5,#EDE5D9)}
+.card-actions{width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px}
+.save-btn,.share-btn{width:100%;height:54px;border:1px solid #C9AF83;border-radius:30px;font-family:inherit;font-size:17px;letter-spacing:5px;cursor:pointer;-webkit-appearance:none}
+.save-btn{background:linear-gradient(135deg,#35443C,#252F29);color:#F4E8D4}
+.share-btn{background:transparent;color:#3B4A42}
+.hotline{display:none;margin-top:4px;text-align:center;font-size:14px;letter-spacing:2px;color:#5C5240;text-decoration:none}
+.hotline b{font-family:"Times New Roman",serif;font-size:18px;letter-spacing:2px;color:#303B35;margin:0 6px}
+.hotline small{color:#8C7B63;font-size:12px}
+.tip{text-align:center;font-size:12px;letter-spacing:1px;color:#9A8A70}
+.save-layer{display:none;position:fixed;inset:0;background:#000000B8;z-index:20;align-items:center;justify-content:center;padding:20px}
+.save-layer.on{display:flex}
+.save-box{text-align:center;max-width:380px;width:100%}
+.save-box img{width:100%;max-height:68dvh;object-fit:contain;border-radius:16px}
+.save-box p{color:#EAD9BC;font-size:15px;letter-spacing:2px;margin:14px 0 10px}
+.save-box button{height:44px;padding:0 34px;border:1px solid #C9AF83;border-radius:24px;background:transparent;color:#F4E8D4;font-family:inherit;font-size:15px;letter-spacing:4px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:38px;transform:translate(-50%,14px);background:#303B35;color:#F4E8D4;font-size:14px;letter-spacing:1.5px;padding:11px 22px;border-radius:24px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:30;max-width:80vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.member-card{position:relative;width:100%;max-width:460px;height:min(72dvh,680px);min-height:470px;padding:34px 27px 27px;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#414D44 0%,#303B35 48%,#222D27 100%);border:1px solid #C7AD83;box-shadow:0 25px 55px #242C2638,inset 0 1px 1px #FFFFFF35}
+.member-card::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(0deg,#FFFFFF08 0,#FFFFFF08 1px,transparent 1px,transparent 5px);pointer-events:none}
+.ornament{position:absolute;width:340px;height:340px;right:-180px;bottom:-70px;border:1px solid #D2B88B35;border-radius:50%}
+.ornament::before,.ornament::after{content:"";position:absolute;border:1px solid #D2B88B30;border-radius:50%}
+.ornament::before{inset:22px}.ornament::after{inset:48px}
+.card-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.card-header{display:flex;align-items:center;justify-content:space-between}
+.card-brand{display:flex;align-items:center;gap:13px}
+.card-seal{width:47px;height:47px;border:1px solid var(--gold);border-radius:45%;color:var(--gold-light);display:grid;place-items:center;font-size:27px;font-weight:600}
+.card-brand-name{color:#F2E7D5;font-size:21px;font-weight:600;letter-spacing:4px}
+.card-type{color:#D7C6A8;font-size:14px;letter-spacing:5px}
+.card-center{padding:20px 0}
+.card-title{font-size:clamp(36px,10vw,48px);font-weight:500;letter-spacing:13px;padding-left:13px;color:#F4EBDD;margin-bottom:55px}
+.member-label{font-size:13px;letter-spacing:4px;color:#C8BBA7;margin-bottom:13px}
+.member-number{font-family:"Times New Roman",serif;font-size:clamp(32px,9vw,43px);letter-spacing:4px;color:#F0DFC3;white-space:nowrap}
+.member-date{margin-top:22px}
+.member-notice{display:none;margin-top:18px;font-size:13px;letter-spacing:2px;color:#C8BBA7}
+.member-card.has-notice .card-title{margin-bottom:30px}
+.member-card.has-notice .member-date{margin-top:14px}
+.member-card.has-notice .member-notice{margin-top:10px}
+.date-value{font-family:"Times New Roman",serif;font-size:18px;letter-spacing:2px;color:#EAD9BC}
+.card-bottom{border-top:1px solid #D3BE9C70;padding-top:25px;text-align:center}
+.slogan{font-size:clamp(20px,5.5vw,25px);font-weight:500;letter-spacing:5px;padding-left:5px;color:#EAD9BC;white-space:nowrap}
+@media (max-height:650px){.member-card{height:76dvh;min-height:0;padding:23px 22px 20px}.card-title{margin-bottom:30px}.card-bottom{padding-top:17px}}
+</style>
+</head>
+<body>
+<section class="page entry active" id="entryPage">
+  <div class="entry-content">
+    <div class="seal">润</div>
+    <div class="brand-name">润东烧卤</div>
+    <div class="divider"><span></span><i></i><span></span></div>
+    <div class="entry-title">成为会员</div>
+    <div class="entry-sub">扫码即入会，领一张会员卡<br>到店享受会员价</div>
+    <div class="phone-box">
+      <label class="phone-label" for="phoneInput">留手机号（选填）</label>
+      <input id="phoneInput" class="phone-input" type="tel" inputmode="numeric" maxlength="11" placeholder="填写后可收到新品上市与活动通知" autocomplete="tel">
+      <div class="phone-hint" id="phoneHint">不填也能入会，照常享受会员价</div>
+    </div>
+    <button class="join-button" onclick="joinMember()">点击加入会员</button>
+    <div class="privacy">
+      <b>关于你的信息：</b>我们只记录会员编号、入会日期和你自愿留下的手机号，不收集姓名、身份证、地址等任何其他信息。手机号仅用于会员身份识别与找回、接收新品与活动通知，填写即表示同意；不填同样可以入会。
+    </div>
+  </div>
+</section>
+<section class="page card-page" id="cardPage">
+  <div class="member-card">
+    <div class="ornament"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-brand"><div class="card-seal">润</div><div class="card-brand-name">润东烧卤</div></div>
+        <div class="card-type">会员卡</div>
+      </div>
+      <div class="card-center">
+        <div class="card-title">会员卡</div>
+        <div class="member-label">会员编号</div>
+        <div class="member-number" id="memberNumber">RD000001</div>
+        <div class="member-date"><div class="member-label">入会日期</div><div class="date-value" id="memberDate">2026.11.24</div></div>
+        <div class="member-notice" id="memberNotice">新品与活动通知 已开通 · <span id="phoneMask"></span></div>
+      </div>
+      <div class="card-bottom"><div class="slogan">润东，何止一味。</div></div>
+    </div>
+  </div>
+  <div class="card-actions">
+    <button class="save-btn" onclick="saveCard()">保存会员卡</button>
+    <button class="share-btn" onclick="shareCard()">分享给朋友</button>
+    <a class="hotline" id="hotline" href="#">售后服务热线<b id="hotlineNum"></b><small>点击拨打</small></a>
+    <div class="tip">会员卡长期有效 · 到店出示即可</div>
+  </div>
+</section>
+<div class="save-layer" id="saveLayer" onclick="closeSave()">
+  <div class="save-box" onclick="event.stopPropagation()">
+    <img id="saveImg" alt="润东烧卤会员卡">
+    <p>长按图片，保存到手机相册</p>
+    <button onclick="closeSave()">关闭</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* 会员数据只存四项：编号 / 入会日期 / 手机号（选填） / 消费记录（预留）
+   V1 无后端：数据存在本机浏览器。接入服务器时只替换本段脚本，页面结构不动。 */
+var KEY="rundong_member",HOTLINE="191 3817 5057",SHARE_URL="https://foodintelai.com/member/index.html";
+
+function store(k,v){try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+function loadMember(){try{return JSON.parse(store(KEY)||"null")}catch(e){return null}}
+function saveMember(m){try{store(KEY,JSON.stringify(m))}catch(e){}}
+
+function genId(){ // 编号避开数字 4，首位不为 0
+  var ok="012356789",s="";
+  for(var i=0;i<6;i++){var pool=i===0?ok.slice(1):ok;s+=pool.charAt(Math.floor(Math.random()*pool.length))}
+  return "RD"+s;
+}
+function today(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};return d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())}
+
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.className="toast on";clearTimeout(t._h);t._h=setTimeout(function(){t.className="toast"},2200)}
+
+function joinMember(){
+  var input=document.getElementById("phoneInput"),hint=document.getElementById("phoneHint"),
+      ph=input.value.replace(/\D/g,"");
+  if(ph&&!/^1[3-9]\d{9}$/.test(ph)){
+    hint.textContent="手机号格式不对，请检查；也可以留空直接入会";
+    hint.className="phone-hint err";return;
+  }
+  hint.textContent="不填也能入会，照常享受会员价";hint.className="phone-hint";
+  var m=loadMember();
+  if(!m){m={id:genId(),date:today(),phone:"",visits:0}}
+  if(ph)m.phone=ph;
+  saveMember(m);showCard(m);
+}
+
+function showCard(m){
+  document.getElementById("memberNumber").textContent=m.id;
+  document.getElementById("memberDate").textContent=m.date||"待同步";
+  var box=document.getElementById("memberNotice");
+  var card=document.querySelector(".member-card");
+  if(m.phone){
+    document.getElementById("phoneMask").textContent=m.phone.slice(0,3)+"****"+m.phone.slice(7);
+    box.style.display="block";card.classList.add("has-notice");
+  }else{box.style.display="none";card.classList.remove("has-notice")}
+  document.getElementById("entryPage").classList.remove("active");
+  document.getElementById("cardPage").classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+function saveCard(){
+  var W=1000,H=1400,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var c=cv.getContext("2d"),serif='"Songti SC","STSong","Noto Serif SC","SimSun",serif';
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#414D44");g.addColorStop(.48,"#303B35");g.addColorStop(1,"#222D27");
+  rr(c,0,0,W,H,56);c.fillStyle=g;c.fill();
+  rr(c,3,3,W-6,H-6,54);c.strokeStyle="#C7AD83";c.lineWidth=4;c.stroke();
+  // 淡竖纹
+  c.save();
+  for(var y=0;y<H;y+=5){c.beginPath();c.moveTo(0,y+1);c.lineTo(W,y+1);c.strokeStyle="rgba(255,255,255,0.018)";c.lineWidth=1;c.stroke()}
+  c.restore();
+  function t(s,x,y,font,col,al,ls){c.font=font;c.fillStyle=col;c.textAlign=al||"left";if("letterSpacing" in c)c.letterSpacing=(ls||0)+"px";c.fillText(s,x,y)}
+  c.beginPath();c.arc(120,130,50,0,Math.PI*2);c.strokeStyle="#C7AD83";c.lineWidth=3;c.stroke();
+  t("润",120,150,"600 52px "+serif,"#EAD9BC","center");
+  t("润东烧卤",195,147,"600 46px "+serif,"#F2E7D5","left",6);
+  t("会员卡",910,142,"30px "+serif,"#D7C6A8","right",8);
+  t("会员卡",100,500,"500 120px "+serif,"#F4EBDD","left",24);
+  t("会员编号",100,690,"30px "+serif,"#C8BBA7","left",8);
+  t(document.getElementById("memberNumber").textContent,100,800,'96px "Times New Roman",serif',"#F0DFC3","left",8);
+  t("入会日期",100,910,"30px "+serif,"#C8BBA7","left",8);
+  t(document.getElementById("memberDate").textContent,100,970,'46px "Times New Roman",serif',"#EAD9BC","left",4);
+  c.beginPath();c.moveTo(80,1140);c.lineTo(W-80,1140);c.strokeStyle="rgba(211,190,156,0.44)";c.lineWidth=2;c.stroke();
+  t("润东，何止一味。",W/2+6,1268,"500 58px "+serif,"#EAD9BC","center",10);
+  document.getElementById("saveImg").src=cv.toDataURL("image/png");
+  document.getElementById("saveLayer").classList.add("on");
+}
+function closeSave(){document.getElementById("saveLayer").classList.remove("on")}
+
+function shareCard(){
+  var m=loadMember(),txt="我在润东烧卤领了会员卡"+(m?"（"+m.id+"）":"")+"，扫码也能领，到店享会员价。";
+  if(navigator.share){
+    navigator.share({title:"润东烧卤 · 会员卡",text:txt,url:SHARE_URL}).catch(function(){});
+    return;
+  }
+  var ta=document.createElement("textarea");ta.value=txt+" "+SHARE_URL;
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");toast("链接已复制，发给朋友就行")}catch(e){toast("请复制地址栏链接分享")}
+  document.body.removeChild(ta);
+}
+
+window.addEventListener("DOMContentLoaded",function(){
+  if(HOTLINE){
+    var h=document.getElementById("hotline");
+    h.href="tel:"+HOTLINE.replace(/[^\d+]/g,"");
+    document.getElementById("hotlineNum").textContent=HOTLINE;
+    h.style.display="block";
+  }
+  var m=loadMember();if(m&&m.id)showCard(m); // 老会员再扫码直接出卡
+});
+</script>
+</body>
+</html>
