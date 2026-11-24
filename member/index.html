@@ -37,6 +37,8 @@ body{min-height:100dvh;background:var(--paper);color:var(--ink);font-family:"Son
 .join-button{width:100%;height:62px;border:1px solid #C9AF83;border-radius:40px;background:linear-gradient(135deg,#35443C,#252F29);color:#F4E8D4;font-family:inherit;font-size:19px;letter-spacing:6px;cursor:pointer;box-shadow:0 10px 24px #29302725;-webkit-appearance:none}
 .privacy{margin-top:20px;font-size:12px;line-height:1.9;letter-spacing:.5px;color:#8C7B63;text-align:left;padding:0 4px}
 .privacy b{color:#795039;font-weight:600}
+.entry-hotline{display:block;margin-top:22px;text-align:center;text-decoration:none;font-size:13px;letter-spacing:2px;color:#8C7B63}
+.entry-hotline b{font-family:"Times New Roman",serif;font-size:19px;letter-spacing:2px;color:#303B35;margin-left:8px}
 .card-page{padding:14px;flex-direction:column;gap:14px;background:radial-gradient(ellipse at center,#FFFCF5,#EDE5D9)}
 .card-actions{width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px}
 .save-btn,.share-btn{width:100%;height:54px;border:1px solid #C9AF83;border-radius:30px;font-family:inherit;font-size:17px;letter-spacing:5px;cursor:pointer;-webkit-appearance:none}
@@ -94,6 +96,7 @@ body{min-height:100dvh;background:var(--paper);color:var(--ink);font-family:"Son
       <div class="phone-hint" id="phoneHint">不填也能入会，照常享受会员价</div>
     </div>
     <button class="join-button" onclick="joinMember()">点击加入会员</button>
+    <a class="entry-hotline" id="entryHotline" href="#"><small>售后服务热线</small><b id="entryHotlineNum"></b></a>
     <div class="privacy">
       <b>关于你的信息：</b>我们只记录会员编号、入会日期和你自愿留下的手机号，不收集姓名、身份证、地址等任何其他信息。手机号仅用于会员身份识别与找回、接收新品与活动通知，填写即表示同意；不填同样可以入会。
     </div>
@@ -201,7 +204,8 @@ function saveCard(){
   t("入会日期",100,910,"30px "+serif,"#C8BBA7","left",8);
   t(document.getElementById("memberDate").textContent,100,970,'46px "Times New Roman",serif',"#EAD9BC","left",4);
   c.beginPath();c.moveTo(80,1140);c.lineTo(W-80,1140);c.strokeStyle="rgba(211,190,156,0.44)";c.lineWidth=2;c.stroke();
-  t("润东，何止一味。",W/2+6,1268,"500 58px "+serif,"#EAD9BC","center",10);
+  t("润东，何止一味。",W/2+6,1252,"500 58px "+serif,"#EAD9BC","center",10);
+  t("售后服务热线  "+HOTLINE,W/2,1328,"30px "+serif,"#C8BBA7","center",3);
   document.getElementById("saveImg").src=cv.toDataURL("image/png");
   document.getElementById("saveLayer").classList.add("on");
 }
@@ -221,10 +225,11 @@ function shareCard(){
 
 window.addEventListener("DOMContentLoaded",function(){
   if(HOTLINE){
+    var tel="tel:"+HOTLINE.replace(/[^\d+]/g,"");
     var h=document.getElementById("hotline");
-    h.href="tel:"+HOTLINE.replace(/[^\d+]/g,"");
-    document.getElementById("hotlineNum").textContent=HOTLINE;
-    h.style.display="block";
+    h.href=tel;document.getElementById("hotlineNum").textContent=HOTLINE;h.style.display="block";
+    var eh=document.getElementById("entryHotline");
+    eh.href=tel;document.getElementById("entryHotlineNum").textContent=HOTLINE;
   }
   var m=loadMember();if(m&&m.id)showCard(m); // 老会员再扫码直接出卡
 });
