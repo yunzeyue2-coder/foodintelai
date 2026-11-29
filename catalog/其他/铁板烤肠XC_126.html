@@ -569,3 +569,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     <a href="#">知识库</a>
     <a href="https://weixin.qq.com">微信 canglin1985</a>
   </div>
+
+<script>
+/* 2026-10-23 D-60：本页 onclick="copyWx()" 但全页没有定义（也没加载 share.js），
+   点击抛 ReferenceError、微信号复制不了。补一份内联实现，不依赖任何外部文件。 */
+if (typeof window.copyWx !== 'function') {
+  window.copyWx = function () {
+    var WX = 'canglin1985';
+    var ta = document.createElement('textarea');
+    ta.value = WX;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(WX); } catch (e) {}
+    }
+    if (ta.parentNode) ta.parentNode.removeChild(ta);
+    var tip = document.createElement('div');
+    tip.textContent = '✅ 微信号已复制：' + WX;
+    tip.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);' +
+      'background:#1a1a1a;color:#fff;font-size:14px;line-height:1.6;padding:14px 20px;' +
+      'border-radius:10px;z-index:10000;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:80vw;text-align:center';
+    document.body.appendChild(tip);
+    setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 2200);
+  };
+}
+</script>

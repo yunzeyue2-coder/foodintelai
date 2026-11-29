@@ -1,0 +1,413 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Frameworks · FoodIntelAI 研究方法体系 V2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f7f5f0;font-family:'Inter','Noto Serif SC','PingFang SC','Microsoft YaHei',serif;color:#2a2218;padding:0;display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
+.page{max-width:960px;width:100%;padding:48px 40px 60px}
+
+/* 封面 */
+.cover{text-align:center;padding:48px 0 40px;border-bottom:2px solid #e0ddd5;margin-bottom:40px;position:relative}
+.cover::after{content:'V2.0';position:absolute;top:20px;right:0;font-size:11px;color:#c4a35a;letter-spacing:2px;padding:4px 14px;border:1px solid #c4a35a;border-radius:20px}
+.cover .badge{font-size:10px;color:#c4a35a;letter-spacing:5px;margin-bottom:10px}
+.cover h1{font-size:32px;font-weight:700;color:#1a1a1a;letter-spacing:2px;margin-bottom:6px}
+.cover .sub{font-size:14px;color:#8a7a6a;line-height:1.6;max-width:600px;margin:0 auto}
+.cover .meta{font-size:11px;color:#b5aaa0;margin-top:12px;letter-spacing:1px}
+
+/* 编码体系导航 */
+.code-nav{display:flex;gap:0;margin-bottom:36px;border:1px solid #e0ddd5;border-radius:10px;overflow:hidden}
+.code-nav .cn-item{flex:1;padding:14px 10px;text-align:center;font-size:13px;color:#8a7a6a;text-decoration:none;border-right:1px solid #e0ddd5;transition:all .2s}
+.code-nav .cn-item:last-child{border-right:none}
+.code-nav .cn-item:hover{background:#fff;color:#8b6914}
+.code-nav .cn-item .cn-code{font-size:11px;font-weight:700;color:#8b6914;display:block;margin-bottom:2px;font-family:'Inter',sans-serif;letter-spacing:2px}
+.code-nav .cn-item .cn-name{font-size:11px}
+
+/* 编码区块 */
+.section{margin-bottom:36px}
+.section-header{border-bottom:2px solid #e0ddd5;padding-bottom:12px;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
+.section-header .sh-code{font-size:12px;font-weight:700;color:#8b6914;font-family:'Inter',sans-serif;letter-spacing:2px;white-space:nowrap}
+.section-header .sh-name{font-size:18px;font-weight:700;color:#1a1a1a;letter-spacing:1px}
+.section-header .sh-count{font-size:11px;color:#b5aaa0;margin-left:auto}
+
+/* 框架卡片 */
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fw-card{background:#fff;border:1px solid #e8e3db;border-radius:10px;padding:18px;text-decoration:none;color:inherit;transition:all .25s;display:flex;flex-direction:column}
+.fw-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.06);border-color:#c4a35a;transform:translateY(-2px)}
+.fw-card .fc-header{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.fw-card .fc-header .fc-code{font-size:10px;font-weight:600;color:#c4a35a;font-family:'Inter',sans-serif;letter-spacing:1px}
+.fw-card .fc-header .fc-name{font-size:14px;font-weight:600;color:#2a2218}
+.fw-card .fc-desc{font-size:12px;color:#8a7a6a;line-height:1.6;margin-bottom:6px;flex:1}
+.fw-card .fc-status{font-size:10px;padding:2px 10px;border-radius:10px;display:inline-block;width:fit-content}
+.fw-card .fc-status.done{background:#e8f0e8;color:#2a5a3a}
+.fw-card .fc-status.progress{background:#fef8e8;color:#8a7a2a}
+.fw-card .fc-status.soon{background:#f5f0e8;color:#8a7a6a}
+.fw-card.full{grid-column:1/-1;border:1.5px solid #c4a35a;background:linear-gradient(135deg,#faf8f5,#f5f0e8)}
+.fw-card.full .fc-header .fc-name{font-size:16px}
+
+/* 已完成资产 */
+.completed{margin-top:32px}
+.completed .comp-title{font-size:14px;font-weight:700;color:#7a5a04;margin-bottom:12px;letter-spacing:2px}
+.comp-card{background:linear-gradient(135deg,#faf8f5,#f5f0e8);border:1.5px solid #d4c8a0;border-radius:10px;padding:16px 18px;margin-bottom:10px;text-decoration:none;display:flex;align-items:center;gap:14px;height:110px;min-height:110px;box-sizing:border-box;color:inherit;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.comp-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.04);border-color:#c4a35a}
+.comp-card .cc-icon{font-size:28px;width:44px;text-align:center}
+.comp-card .cc-info{flex:1}
+.comp-card .cc-info .cc-name{font-size:14px;font-weight:600;color:#2a2218;margin-bottom:2px}
+.comp-card .cc-info .cc-meta{font-size:11px;color:#8a7a6a;line-height:1.5;min-height:33px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.comp-card .cc-tag{min-width:104px;text-align:center}
+.comp-card .cc-tag{font-size:10px;padding:3px 12px;border-radius:10px;background:#e8f0e8;color:#2a5a3a;white-space:nowrap}
+
+hr{border:none;border-top:1px solid #e0ddd5;margin:36px 0}
+
+.footer{background:linear-gradient(135deg,#faf8f5,#f5f0e8);border:1px solid #e8e3db;border-radius:12px;padding:28px;text-align:center;margin-top:40px}
+.footer .f1{font-size:16px;font-weight:700;color:#8b6914;letter-spacing:3px;margin-bottom:4px}
+.footer .f2{font-size:12px;color:#888;letter-spacing:2px;margin-bottom:2px}
+.footer .f3{font-size:11px;color:#aaa;margin-top:4px}
+
+@media(max-width:640px){
+  .page{padding:28px 16px 40px}
+  .cover h1{font-size:24px}
+  .code-nav{flex-wrap:wrap}
+  .code-nav .cn-item{flex:1 1 33%;border-bottom:1px solid #e0ddd5}
+  .fw-grid{grid-template-columns:1fr}
+}
+</style>
+<style>
+/* ── FoodIntelAI 内容保护（自动注入，勿手改） ── */
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+::selection{background:transparent;color:inherit}
+::-moz-selection{background:transparent;color:inherit}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.03;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='380' height='220'><text x='18' y='116' font-size='21' fill='%230B1F3A' font-family='Helvetica,sans-serif' transform='rotate(-22 18 116)'>FoodIntelAI · foodintelai.com</text></svg>");
+  background-repeat:repeat}
+@media print{body>*{display:none !important}
+  body::before{content:"本内容为 FoodIntelAI 产业认知资产，禁止打印与导出。官网：foodintelai.com";
+    display:block;padding:48px 24px;font-size:16px;line-height:2;color:#0B1F3A;text-align:center}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+<div class="badge">FOODINTELAI FRAMEWORKS V2.0 · 2026.07.23</div>
+<h1>研究方法体系</h1>
+<div class="sub">五套编码体系 · 24个标准框架 · 经多品类验证<br>产业分析·决策框架·标准模型·研究工具</div>
+<div class="meta">FIP · FIF · FIS · FIM · FIE · FDE</div>
+</div>
+
+<div class="code-nav">
+<a href="FIP.html" class="cn-item"><span class="cn-code">FIP</span><span class="cn-name">研究原则 Principles</span></a>
+<a href="FIF.html" class="cn-item"><span class="cn-code">FIF</span><span class="cn-name">分析框架 Frameworks</span></a>
+<a href="FIS.html" class="cn-item"><span class="cn-code">FIS</span><span class="cn-name">系统模型 Systems</span></a>
+<a href="FIM.html" class="cn-item"><span class="cn-code">FIM</span><span class="cn-name">研究方法 Methods</span></a>
+<a href="FIE.html" class="cn-item"><span class="cn-code">FIE</span><span class="cn-name">证据体系 Evidence</span></a>
+<a href="food-decision-engine.html" class="cn-item"><span class="cn-code">FDE</span><span class="cn-name">决策引擎 Decision Engine</span></a>
+</div>
+
+<!-- ===== FIP ===== -->
+<div class="section" id="fip">
+<div class="section-header">
+<span class="sh-code">FIP</span>
+<span class="sh-name">FoodIntelAI Principles · 研究原则</span>
+<span class="sh-count">5 项</span>
+</div>
+<div class="fw-grid">
+<div class="fw-card full">
+<div class="fc-header"><span class="fc-code">FIP-001</span><span class="fc-name">系统原则</span></div>
+<div class="fc-desc">产业不是孤立现象，而是由消费者、需求、场景、渠道、产品、技术、供应链、产业格局构成的八链因果系统。任何单一环节的变化都会通过因果链传导至其他环节。研究不能停留在局部现象，必须放在系统里理解。</div>
+<span class="fc-status done">宪章级</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIP-002</span><span class="fc-name">因果原则</span></div>
+<div class="fc-desc">不描述表象，寻找为什么发生、为什么成功、为什么失败。建立现象→原因→规律→模型的完整分析路径。</div>
+<span class="fc-status done">宪章级</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIP-003</span><span class="fc-name">消费者优先原则</span></div>
+<div class="fc-desc">所有产业变化的起点是消费者需求变化。技术、供应链、渠道变化都是结果，不是原因。研究从消费者出发。</div>
+<span class="fc-status done">宪章级</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIP-004</span><span class="fc-name">证据原则</span></div>
+<div class="fc-desc">所有判断必须区分事实（已发生可验证）、判断（基于事实的分析）、假设（需验证的推演）。三级信息不得作为核心结论依据。</div>
+<span class="fc-status done">宪章级</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIP-005</span><span class="fc-name">边界原则</span></div>
+<div class="fc-desc">每一个框架都有适用范围和边界条件。任何分析模型不能超出其验证过的品类和场景。跨品类应用需重新验证。</div>
+<span class="fc-status done">宪章级</span>
+</div>
+</div>
+</div>
+
+<!-- ===== FIF ===== -->
+<div class="section" id="fif">
+<div class="section-header">
+<span class="sh-code">FIF</span>
+<span class="sh-name">FoodIntelAI Frameworks · 分析框架</span>
+<span class="sh-count">5 项</span>
+</div>
+<div class="fw-grid">
+<a href="FIF-001_七维产业决策框架.html" class="fw-card full">
+<div class="fc-header"><span class="fc-code">FIF-001</span><span class="fc-name">七维产业决策框架</span></div>
+<div class="fc-desc">产业基础·市场定位·商业模式·产业周期·竞争优势·组织能力·资本价值——七个递进问题判断一个食品产业值不值得进入。从"有没有产业基础"到"有没有资本放大价值"，前一个问题的答案决定后一个问题能不能问。</div>
+<span class="fc-status done">FIS-001·已验证</span>
+</a>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIF-002</span><span class="fc-name">全国化分析框架</span></div>
+<div class="fc-desc">供应链成熟度×标准化深度×消费认知统一性×场景一致性×组织复制能力——五变量决定一个品类能否全国化。供应链成熟≠全国品牌。</div>
+<span class="fc-status done">已验证</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIF-003</span><span class="fc-name">品类定位框架</span></div>
+<div class="fc-desc">产品×渠道×场景×供应链四维定位。一个品类不在所有维度竞争，在特定位置竞争。</div>
+<span class="fc-status done">已发布</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIF-004</span><span class="fc-name">商业模式分析框架</span></div>
+<div class="fc-desc">手艺驱动型/流程驱动型/供应链驱动型/品牌驱动型/平台驱动型——五种经营模型，各有各的天花板和杠杆。</div>
+<span class="fc-status done">早餐验证</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIF-005</span><span class="fc-name">价值链分析框架</span></div>
+<div class="fc-desc">从原料到消费者，利润在哪个环节产生、在哪个环节消耗。不是品牌竞争，是价值链竞争。</div>
+<span class="fc-status progress">定型中</span>
+</div>
+</div>
+</div>
+
+<!-- ===== FIS ===== -->
+<div class="section" id="fis">
+<div class="section-header">
+<span class="sh-code">FIS</span>
+<span class="sh-name">FoodIntelAI Systems · 系统模型</span>
+<span class="sh-count">5 项</span>
+</div>
+<div class="fw-grid">
+<div class="fw-card full">
+<div class="fc-header"><span class="fc-code">FIS-001</span><span class="fc-name">食品产业系统模型</span></div>
+<div class="fc-desc">八链因果模型：消费者→需求→场景→渠道→产品→技术→供应链→产业格局。正向分析可追溯变化源头，反向预测可推演影响路径。方向不可逆。</div>
+<span class="fc-status done">基础模型</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIS-002</span><span class="fc-name">五世界分类模型</span></div>
+<div class="fc-desc">休闲·佐餐·地方·餐饮·工业——以卤味产业为原型建立的品类内部分类体系，可迁移至其他复杂品类。同一品类内部不同世界的竞争逻辑完全不同。</div>
+<span class="fc-status done">FIS-002</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIS-003</span><span class="fc-name">品类生命周期模型</span></div>
+<div class="fc-desc">导入→成长→成熟→分化→重构。每个阶段的关键变量、竞争焦点、利润结构不同。判断品类所处阶段，选择对应策略。</div>
+<span class="fc-status done">已验证</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIS-004</span><span class="fc-name">老板自由度模型</span></div>
+<div class="fc-desc">生产自由度·管理自由度·复制自由度——三个指标判断一家店能否脱离老板独立运转。早餐产业验证，可迁移至所有小餐饮。</div>
+<span class="fc-status done">早餐验证</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIS-005</span><span class="fc-name">压力测试与脆弱性分析</span></div>
+<div class="fc-desc">外部冲击（原料波动/消费变化/政策监管）×内部缺陷（供应链依赖/人员依赖）×极端情景（成本上涨30%/渠道失效/竞争复制）。不只研究为什么成功，也研究为什么可能失败。</div>
+<span class="fc-status progress">定型中</span>
+</div>
+</div>
+</div>
+
+<!-- ===== FIM ===== -->
+<div class="section" id="fim">
+<div class="section-header">
+<span class="sh-code">FIM</span>
+<span class="sh-name">FoodIntelAI Methods · 研究方法</span>
+<span class="sh-count">5 项</span>
+</div>
+<div class="fw-grid">
+<div class="fw-card full">
+<div class="fc-header"><span class="fc-code">FIM-001</span><span class="fc-name">八步研究法</span></div>
+<div class="fc-desc">锁定框架→宏观资料→聚焦单篇→审结构→中微观资料→检查对比→写作→审核→配图→发布。先研究后动笔，数据缺口表先行。</div>
+<span class="fc-status done">核心流程</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIM-002</span><span class="fc-name">第一性原理分析</span></div>
+<div class="fc-desc">回归产业最基本的物理约束和经济学规律。不依赖既有经验框架，从零开始推导品类的结构性天花板。</div>
+<span class="fc-status done">核心方法</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIM-003</span><span class="fc-name">多模型并列分析法</span></div>
+<div class="fc-desc">任何食品品类不能用单一模型解释。按品类/区域/规模分别建立模型，并列分析，不下统一结论。不绝对化。</div>
+<span class="fc-status done">核心方法</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIM-004</span><span class="fc-name">数据交叉验证法</span></div>
+<div class="fc-desc">任何重要数据需要至少两个独立来源验证。企业规模不能只看自述，需结合财务、渠道、供应链、原料消耗交叉印证。无法验证的数据标记为待验证信息。</div>
+<span class="fc-status done">核心方法</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIM-005</span><span class="fc-name">认知重构写作法</span></div>
+<div class="fc-desc">不是"提出观点→给数据→下结论"，而是重建读者的认知坐标系。反常识事实→拆解表象→揭示底层矛盾→提出新框架→留下开放问题。</div>
+<span class="fc-status done">核心方法</span>
+</div>
+</div>
+</div>
+
+<!-- ===== FIE ===== -->
+<div class="section" id="fie">
+<div class="section-header">
+<span class="sh-code">FIE</span>
+<span class="sh-name">FoodIntelAI Evidence · 证据体系</span>
+<span class="sh-count">4 级</span>
+</div>
+<div class="fw-grid">
+<div class="fw-card full">
+<div class="fc-header"><span class="fc-code">FIE-A</span><span class="fc-name">高可信事实</span></div>
+<div class="fc-desc">官方公开数据、上市公司公告（年报/季报）、权威机构报告、可验证经营数据。可作为核心结论依据。</div>
+<span class="fc-status done">可引用</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIE-B</span><span class="fc-name">可信参考信息</span></div>
+<div class="fc-desc">企业公开信息、行业访谈、专业媒体报道、第三方监测数据。可作为辅助论据，需标注来源。</div>
+<span class="fc-status done">可引用</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIE-C</span><span class="fc-name">待验证信息</span></div>
+<div class="fc-desc">企业宣传数据、市场传言、单一来源观点。不得直接作为核心结论依据，需标注"待验证"。</div>
+<span class="fc-status done">有条件使用</span>
+</div>
+<div class="fw-card">
+<div class="fc-header"><span class="fc-code">FIE-D</span><span class="fc-name">行业经验判断</span></div>
+<div class="fc-desc">基于从业经验的定性判断，无公开数据支撑。用于方向性分析，不用于精确论证。需注明"行业经验"。</div>
+<span class="fc-status done">谨慎使用</span>
+</div>
+</div>
+</div>
+
+<!-- ===== FDE ===== -->
+<div class="section" id="fde">
+<div class="section-header">
+<span class="sh-code">FDE</span>
+<span class="sh-name">Food Decision Engine · 决策引擎</span>
+<span class="sh-count">1 套</span>
+</div>
+<div class="fw-grid">
+<a href="food-decision-engine.html" class="fw-card full">
+<div class="fc-header"><span class="fc-code">FDE-001</span><span class="fc-name">食品产业决策引擎</span></div>
+<div class="fc-desc">从问题识别到商业决策的七层诊断体系——问题分类→产业模型→诊断树→验证体系→解决方案库→标准数据库→决策建议。三个原则：先定位再解决、所有结论可验证、所有方案可复现。</div>
+<span class="fc-status done">已发布</span>
+</a>
+</div>
+</div>
+
+<hr>
+
+<!-- 已完成资产 -->
+<div class="completed">
+<div class="comp-title">📦 已完成研究资产</div>
+<a href="前言页_中国炸鸡六维模型.html" class="comp-card">
+<div class="cc-icon">🍗</div>
+<div class="cc-info">
+<div class="cc-name">炸鸡六维控制模型 · 完整白皮书</div>
+<div class="cc-meta">原料·味型·裹粉·油炸·设备·供应链 · 8 篇 · 约 6.0 万字 · 首发 699 元</div>
+</div>
+<span class="cc-tag">9月18日开放</span>
+</a>
+        <a href="前言页_卤味七维产业决策模型.html" class="comp-card">
+<div class="cc-icon">🦆</div>
+<div class="cc-info">
+<div class="cc-name">卤味七维产业决策模型</div>
+<div class="cc-meta">五世界分类·品类生命周期·价值链·七维决策 · 约18万字 · 完整研究体系</div>
+</div>
+<span class="cc-tag">9月18日开放</span>
+</a>
+        <a href="前言页_早餐产业研究资产（索引页）.html" class="comp-card">
+<div class="cc-icon">🥟</div>
+<div class="cc-info">
+<div class="cc-name">早餐产业研究系列</div>
+<div class="cc-meta">七篇完整 · 5个Framework · FIF-21至FIF-25 · 16+品牌数据 · 7条核心观点</div>
+</div>
+<span class="cc-tag">9月18日开放</span>
+</a>
+        <a href="前言页_中国牛肉产业价值地图.html" class="comp-card">
+<div class="cc-icon">🥩</div>
+<div class="cc-info">
+<div class="cc-name">中国牛肉产业价值地图 · 全系列</div>
+<div class="cc-meta">牛肉价值转化模型 · 六篇完整 · 约5.6万字 · 原料·加工·产品·场景·交易·经营六关</div>
+</div>
+<span class="cc-tag" style="background:#c4a35a;color:#fff">🔒 全量版收费预告</span>
+</a>
+        <a href="前言页_中国咖啡经营地图渗透模型.html" class="comp-card">
+<div class="cc-icon">☕</div>
+<div class="cc-info">
+<div class="cc-name">中国咖啡经营地图渗透模型 · 母资产 V1.0</div>
+<div class="cc-meta">六维渗透地图 · 约 4.2 万字 · 35 张表 · 首发 699 元</div>
+</div>
+<span class="cc-tag">9月18日开放</span>
+</a>
+<a href="前言页_中国鸡爪非对称价值模型.html" class="comp-card">
+<div class="cc-icon">🐔</div>
+<div class="cc-info">
+<div class="cc-name">中国鸡爪非对称价值模型 · 交付清单与定价</div>
+<div class="cc-meta">38 字段 · 9 公式 · 31 算例 · 15 表单 · 12 图 · 首发 699 元</div>
+</div>
+<span class="cc-tag">9月18日开放</span>
+</a>
+        
+
+</div>
+
+<!-- 推荐阅读路径 -->
+<div style="background:linear-gradient(135deg,#faf8f5,#f5f0e8);border:1.5px solid #c4a35a;border-radius:10px;padding:20px 24px;margin:32px 0">
+<div style="font-size:11px;color:#c4a35a;letter-spacing:3px;margin-bottom:10px;font-weight:600">→ RECOMMENDED PATH · 推荐阅读路径</div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e8e3db;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px">→</span> <a href="FIP.html" style="color:#2a2218;text-decoration:none">FIP 研究原则</a> <span style="color:#b5aaa0;font-size:11px">—— 先理解怎么思考</span></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e8e3db;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px">→</span> <a href="FIF.html" style="color:#2a2218;text-decoration:none">FIF 分析框架</a> <span style="color:#b5aaa0;font-size:11px">—— 再掌握分析模板</span></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e8e3db;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px">→</span> <a href="FIS.html" style="color:#2a2218;text-decoration:none">FIS 系统模型</a> <span style="color:#b5aaa0;font-size:11px">—— 再理解运行机制</span></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e8e3db;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px">→</span> <a href="FIM.html" style="color:#2a2218;text-decoration:none">FIM 研究方法</a> <span style="color:#b5aaa0;font-size:11px">—— 然后学会怎么研究</span></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px">→</span> <a href="FIE.html" style="color:#2a2218;text-decoration:none">FIE 证据体系</a> <span style="color:#b5aaa0;font-size:11px">—— 最后判断信息可信度</span></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px;font-weight:700">→</span> <a href="glossary.html" style="color:#8b6914;text-decoration:none;font-weight:600">术语库 Glossary</a> <span style="color:#8b6914;font-size:11px">—— 核心术语统一索引</span></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px;font-weight:700">→</span> <a href="updates.html" style="color:#8b6914;text-decoration:none;font-weight:600">更新日志 Updates</a> <span style="color:#8b6914;font-size:11px">—— 版本变更记录</span></div>
+<div style="display:flex;align-items:center;gap:6px;padding:6px 0;font-size:13px;color:#2a2218"><span style="color:#c4a35a;font-size:10px;font-weight:700">→</span> <a href="food-decision-engine.html" style="color:#8b6914;text-decoration:none;font-weight:600">FDE 决策引擎</a> <span style="color:#8b6914;font-size:11px">—— 从问题识别到商业决策 ⭐ 最新</span></div>
+</div>
+
+<div class="footer">
+<div class="f1">FoodIntelAI食品决策库</div>
+<div class="f2">少走弯路 · 快人一步</div>
+<div class="f3">单品拆解 · 落地路径 · 品类研判</div>
+</div>
+
+</div>
+
+<script>
+/* FoodIntelAI 内容保护：禁选中 / 禁全选复制剪切 / 禁右键拖拽 / 禁查看源码与打印 / 长按保护 */
+(function(){
+  var block=function(e){e.preventDefault();return false;};
+  ['selectstart','copy','cut','dragstart','contextmenu','beforeprint'].forEach(function(t){
+    document.addEventListener(t,block,{capture:true,passive:false});
+  });
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if((e.metaKey||e.ctrlKey)&&['a','c','x','u','s','p'].indexOf(k)>=0){e.preventDefault();return false;}
+  },{capture:true});
+  document.addEventListener('mousedown',function(e){if(e.detail>1)e.preventDefault();},{capture:true});
+  /* 移动端长按：清除选区并阻止系统菜单 */
+  var clearSel=function(){var s=window.getSelection&&window.getSelection();if(s&&s.removeAllRanges)s.removeAllRanges();};
+  document.addEventListener('touchstart',function(){clearSel();},{capture:true,passive:true});
+  document.addEventListener('touchend',function(){clearSel();},{capture:true,passive:true});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{capture:true,passive:false});
+  /* 复制兜底：即使被绕过，也只复制到出处声明 */
+  document.addEventListener('copy',function(e){
+    var sel=(window.getSelection&&window.getSelection().toString())||'';
+    if(e.clipboardData){e.clipboardData.setData('text/plain',
+      (sel.length>20?sel:'')+'\n\n——\n本内容为 FoodIntelAI 产业认知资产，首发于 foodintelai.com，仅供授权使用者阅读。\n转载、摘编、商用须事先获得书面授权。');}
+    e.preventDefault();return false;
+  },{capture:true});
+  /* 阻止拖拽图片与链接 */
+  document.addEventListener('dragstart',block,{capture:true});
+})();
+</script>
+
+<span style="position:absolute;left:-9999px" aria-hidden="true">&#8203;&#8203;&#8203;&#8203;&#8203;&#8203;&#8203;&#8203;</span><!-- FIF-TRACE:FIF-PROTECT-EACF331F0F -->
+</body>
+</html>
